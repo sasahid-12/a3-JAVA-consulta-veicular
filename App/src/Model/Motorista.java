@@ -59,7 +59,6 @@ private String aNomeMotorista;
         this.aEmailMotorista = pEmailMotorista;
     }
 
-    @Override
     public String toString() {
         return "Nome: " + aNomeMotorista +
                " | CPF: " + aCPFMotorista +

@@ -1,7 +1,7 @@
 package Model;
 
 public class Veiculo {
-    
+
     private String aPlacaVeiculo;
     private String aChassiVeiculo;
     private int aAnoVeiculo;
@@ -9,7 +9,8 @@ public class Veiculo {
     private String aCorVeiculo;
     private String aMarcaVeiculo;
 
-    public Veiculo (String pPlacaVeiculo, String pChassiVeiculo, int pAnoVeiculo, String pModeloVeiculo, String pCorVeiculo, String pMarcaVeiculo) {
+    public Veiculo(String pPlacaVeiculo, String pChassiVeiculo, int pAnoVeiculo, String pModeloVeiculo,
+            String pCorVeiculo, String pMarcaVeiculo) {
         this.aPlacaVeiculo = pPlacaVeiculo;
         this.aChassiVeiculo = pChassiVeiculo;
         this.aAnoVeiculo = pAnoVeiculo;
@@ -42,7 +43,7 @@ public class Veiculo {
         this.aAnoVeiculo = pAnoVeiculo;
     }
 
-        public String getaModeloVeiculo() {
+    public String getaModeloVeiculo() {
         return aModeloVeiculo;
     }
 
@@ -65,5 +66,14 @@ public class Veiculo {
     public void setaMarcaVeiculo(String pMarcaVeiculo) {
         this.aMarcaVeiculo = pMarcaVeiculo;
     }
-    
+
+    public String toString() {
+        return "Placa: " + aPlacaVeiculo +
+                " | Chassi: " + aChassiVeiculo +
+                " | Ano: " + aAnoVeiculo +
+                " | Modelo: " + aModeloVeiculo +
+                " | Cor: " + aCorVeiculo +
+                " | Marca: " + aMarcaVeiculo;
+    }
+
 }

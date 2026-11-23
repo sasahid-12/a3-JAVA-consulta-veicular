@@ -10,7 +10,7 @@ public class Veiculo {
     private String aMarcaVeiculo;
 
     public Veiculo(String pPlacaVeiculo, String pChassiVeiculo, int pAnoVeiculo, String pModeloVeiculo,
-            String pCorVeiculo, String pMarcaVeiculo) {
+        String pCorVeiculo, String pMarcaVeiculo) {
         this.aPlacaVeiculo = pPlacaVeiculo;
         this.aChassiVeiculo = pChassiVeiculo;
         this.aAnoVeiculo = pAnoVeiculo;

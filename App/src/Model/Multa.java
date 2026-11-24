@@ -1,16 +1,11 @@
 package Model;
 
-public class Multa extends Veiculo{
+public class Multa{
 
     private String aMotivoMulta;
     private double aValorMulta;
 
-    public Multa(
-        String pPlacaVeiculo, String pChassiVeiculo, int pAnoVeiculo, 
-        String pModeloVeiculo, String pCorVeiculo, String pMarcaVeiculo,
-        String pMotivoMulta, double pValorMulta 
-    ) {
-        super(pPlacaVeiculo, pChassiVeiculo, pAnoVeiculo, pModeloVeiculo, pCorVeiculo, pMarcaVeiculo);
+    public Multa(String pMotivoMulta, double pValorMulta)  {
         this.aMotivoMulta = pMotivoMulta;
         this.aValorMulta = pValorMulta;
     }
@@ -31,9 +26,9 @@ public class Multa extends Veiculo{
         this.aValorMulta = pValorMulta;
     }
 
-    public String toString() {
-        return "Motivo: " + aMotivoMulta +
-               " | Valor: " + aValorMulta;
+    public String toString(){
+        return "Motivo: " + aMotivoMulta + 
+                "Valor da multa: R$" + aValorMulta;
     }
 
 }

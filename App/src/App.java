@@ -1,8 +1,18 @@
-//import Model.*;
+import Model.*;
 import java.util.Scanner;
 
 public class App {
-        
+
+    static final int MAX = 10;
+
+    static Veiculo[] veiculos = new Veiculo[MAX];
+    static Motorista[] motoristas = new Motorista[MAX];
+    static Multa[] multas = new Multa[MAX];
+    static int[][] matrizMultas = new int[MAX][2];  
+
+    static int qtdVeiculos = 0;
+    static int qtdMotoristas = 0;
+    static int qtdMultas = 0;
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
         int opcao;

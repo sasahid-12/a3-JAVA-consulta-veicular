@@ -2,7 +2,7 @@ package Model;
 
 public class Motorista {
     
-private String aNomeMotorista;
+    private String aNomeMotorista;
     private String aCPFMotorista;
     private String aCNHMotorista;
     private String aCategoriaCNH;

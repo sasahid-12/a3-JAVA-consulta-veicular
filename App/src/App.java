@@ -3,144 +3,195 @@ import java.util.Scanner;
 
 public class App {
 
-    static final int MAX = 10;
+    static int MAX = 10;
 
     static Veiculo[] veiculos = new Veiculo[MAX];
     static Motorista[] motoristas = new Motorista[MAX];
     static Multa[] multas = new Multa[MAX];
-    static int[][] matrizMultas = new int[MAX][2];  
+    static int[][] matrizMultas = new int[MAX][2];
 
     static int qtdVeiculos = 0;
     static int qtdMotoristas = 0;
     static int qtdMultas = 0;
 
+    static Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) throws Exception {
         int opcao;
-        do{
-
-            Scanner lerOpcao = new Scanner(System.in);
+        do {
             System.out.println("----------------------------------");
             System.out.println("1 - Cadastrar veículo");
             System.out.println("2 - Cadastrar motorista");
             System.out.println("3 - Cadastrar multa à veículo");
-            System.out.println("4 - Consultar multas por veículo");
+            System.out.println("4 - Consultar veiculos cadastrados");
+            System.out.println("5 - Consultar multas por veículo");
             System.out.println("0 - Sair");
             System.out.println("----------------------------------");
-            System.out.println("Digite uma opção: ");
-            opcao = lerOpcao.nextInt();
-            lerOpcao.nextLine();
+            opcao = lerInt("Digite uma opção: ");
+            
 
             switch (opcao) {
                 case 1:
+                    System.out.println("-----CADASTRO DE VEICULO-----");
                     cadastrarVeiculo();
                     break;
-            
                 case 2:
-                    System.out.println("vc escolheu 2");
+                    //cadastrarMotorista();
                     break;
-
-                case 3:    
-                    System.out.println("vc escolheu 3");
+                case 3:
+                    //cadastrarMulta();
                     break;
-
                 case 4:
-                    System.out.println("vc escolheu 4");
+                    System.out.println("-----CONSULTA DE VEICULOS-----");
+                    consultarVeiculos();
                     break;
-
+                case 5:
+                    //consultarMultasPorVeiculo();
+                    break;
                 case 0:
-                    System.out.println("vc escolheu 0");
-                    break;                
-
+                    System.out.println("Saindo...");
+                    break;
                 default:
                     System.out.println("Opção inválida!");
                     break;
             }
-            lerOpcao.close();
-        }while(opcao < 0 || opcao > 4);
-    }
-    
-    /* CADASTROS */
-    
-    public static void cadastrarVeiculo() {
-        Scanner lerCadastroString = new Scanner(System.in);
-        Scanner lerCadastroInt = new Scanner(System.in);
+        } while (opcao != 0);
 
-        if(qtdVeiculos >= MAX){
+        sc.close();
+    }
+
+    /* LEITURA */
+
+    public static String lerTexto(String mensagem) {
+        System.out.print(mensagem);
+        return sc.nextLine().trim();
+    }
+
+    public static int lerInt(String mensagem) {
+        while (true) {
+            try {
+                return Integer.parseInt(lerTexto(mensagem));
+            } catch (NumberFormatException e) {
+                System.out.println("Digite um número inteiro válido.");
+            }
+        }
+    }
+
+    public static double lerDouble(String mensagem) {
+        while (true) {
+            try {
+                return Double.parseDouble(lerTexto(mensagem).replace(",", "."));
+            } catch (NumberFormatException e) {
+                System.out.println("Digite um valor numérico válido.");
+            }
+        }
+    }
+
+    /* BUSCAS */
+
+    public static int buscarVeiculo(String placa) {
+        for (int i = 0; i < qtdVeiculos; i++) {
+            if (veiculos[i].getaPlacaVeiculo().equalsIgnoreCase(placa)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public static int buscarMotorista(String cpf) {
+        for (int i = 0; i < qtdMotoristas; i++) {
+            if (motoristas[i].getaCPFMotorista().equals(cpf)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /* CADASTROS */
+
+    public static void cadastrarVeiculo() {
+        if (qtdVeiculos >= MAX) {
             System.out.println("Número máximo de veículos atingidos!");
-            lerCadastroString.close();
-            lerCadastroInt.close();
             return;
         }
 
-        System.out.println("Tipo veículo: 1 - Automovel" + "\n" + "2 - Motocicleta" + "\n" + "3 - Caminhão");
-        int tipo = lerCadastroInt.nextInt();
-        
-        if(tipo > 3 || tipo < 1){
+        System.out.println("Tipo veículo: " + "\n" + "1 - Automovel" + "\n" + "2 - Motocicleta" + "\n" + "3 - Caminhão");
+        int tipo = lerInt("Escolha uma opção: ");
+
+        if (tipo > 3 || tipo < 1) {
             System.out.println("Tipo de veículo inválido");
-            lerCadastroString.close();
-            lerCadastroInt.close();
-            return ;
+            return;
         }
 
-        System.out.print("Chassi: ");
-        String chassi = lerCadastroString.nextLine();
+        String placa = lerTexto("Placa: ");
+        String chassi = lerTexto("Chassi: ");
+        int ano = lerInt("Ano: ");
+        String modelo = lerTexto("Modelo: ");
+        String marca = lerTexto("Marca: ");
+        String cor = lerTexto("Cor: ");
 
-        System.out.print("Placa: ");
-        String placa = lerCadastroString.next();
-
-        System.out.print("Ano: ");
-        int ano = lerCadastroInt.nextInt();
-
-        System.out.print("Modelo: ");
-        String modelo = lerCadastroString.next();
-
-        System.out.print("Marca: ");
-        String marca = lerCadastroString.next();
-
-        System.out.print("Cor: ");
-        String cor = lerCadastroString.next();
-
-        if(tipo == 1)
-        {
-
-            System.out.print("Categoria do carro: ");
-            String categoria = lerCadastroString.nextLine();
-
-            System.out.print("Número de portas: ");
-            int numPortas = lerCadastroInt.nextInt();
-
-            System.out.print("Número de portas: ");
-            int numPassageiros = lerCadastroInt.nextInt();
+        if (tipo == 1) {
+            String categoria = lerTexto("Categoria do carro: ");
+            int numPortas = lerInt("Número de portas: ");
+            int numPassageiros = lerInt("Número de passageiros: ");
 
             veiculos[qtdVeiculos] = new Automovel(placa, chassi, ano, modelo, cor, marca, categoria, numPortas, numPassageiros);
-        
-        }
-        else if(tipo == 2)
-        {
-            System.out.print("Categoria da moto: ");
-            String categoria = lerCadastroString.nextLine();
-
-            System.out.print("CCs da moto: ");
-            int ccMoto = lerCadastroInt.nextInt();
+        } else if (tipo == 2) {
+            String categoria = lerTexto("Categoria da moto: ");
+            int ccMoto = lerInt("CCs da moto: ");
 
             veiculos[qtdVeiculos] = new Motocicleta(placa, chassi, ano, modelo, cor, marca, ccMoto, categoria);
-        }
-        else
-        {
-            System.out.print("Capacidade carga: ");
-            int capacidadeCarga = lerCadastroInt.nextInt();
-
-            System.out.print("Quantidade Eixos: ");
-            int qtdEixos = lerCadastroInt.nextInt();
-
-            System.out.print("Capacidade carga: ");
-            String tipoCarroceria = lerCadastroString.nextLine();
+        } else {
+            int capacidadeCarga = lerInt("Capacidade carga: ");
+            int qtdEixos = lerInt("Quantidade Eixos: ");
+            String tipoCarroceria = lerTexto("Tipo de carroceria: ");
 
             veiculos[qtdVeiculos] = new Caminhao(placa, chassi, ano, modelo, cor, marca, capacidadeCarga, qtdEixos, tipoCarroceria);
         }
 
-        lerCadastroString.close();
-        lerCadastroInt.close();
-    };
+        qtdVeiculos++;
+        System.out.println("Veiculo cadastrado!");
+    }
+
+    public static void cadastrarMotorista(){
+        if(qtdMotoristas >= MAX){
+            System.out.println("Limite de motoristas atingidos");
+            return;
+        }
+
+        String cpfMotorista = lerTexto("Digite o CPF: ");
+        String nomeMotorista = lerTexto("Nome completo: ");
+        String cnhMotorista = lerTexto("Número CNH: ");
+        String categoriaCNH = lerTexto("Categoria da CNH: ");
+        String emailMotorista = lerTexto("Digite o email: ");
+
+        motoristas[qtdMotoristas] = new Motorista(nomeMotorista, cpfMotorista, cnhMotorista, categoriaCNH, emailMotorista);
+        qtdMotoristas++;
+        System.out.println("Motorista cadastrado!");
+
+    }
+
+    /* CONSULTAS */
+
+    public static void consultarVeiculos() {
+        if (qtdVeiculos == 0) {
+            System.out.println("Nenhum veículo cadastrado");
+            return;
+        }
+        for (int i = 0; i < qtdVeiculos; i++) {
+            System.out.println(veiculos[i]);
+        }
+    }
+
+    public static void consultarMotoristas() {
+        if (qtdMotoristas == 0){
+            System.out.println("Nenhum motorista cadastrado");
+            return;
+        }
+
+        for(int i = 0; i < qtdMotoristas; i++){
+            System.out.println(motoristas[i]);
+        }
+    }
 
 }

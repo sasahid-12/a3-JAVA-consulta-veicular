@@ -2,12 +2,22 @@ package Model;
 
 public class Multa{
 
+    private String aPlacaVeiculo;
     private String aMotivoMulta;
     private double aValorMulta;
 
-    public Multa(String pMotivoMulta, double pValorMulta)  {
+    public Multa(String pPlacaVeiculo, String pMotivoMulta, double pValorMulta)  {
+        this.aPlacaVeiculo = pPlacaVeiculo;
         this.aMotivoMulta = pMotivoMulta;
         this.aValorMulta = pValorMulta;
+    }
+
+    public String getaPlacaVeiculo() {
+        return aPlacaVeiculo;
+    }
+
+    public void setaPlacaVeiculo(String pPlacaVeiculo) {
+        this.aPlacaVeiculo = pPlacaVeiculo;
     }
 
     public String getaMotivoMulta() {
@@ -27,8 +37,10 @@ public class Multa{
     }
 
     public String toString(){
-        return "Motivo: " + aMotivoMulta + 
-                "Valor da multa: R$" + aValorMulta;
+        return 
+                "| Placa:" + aPlacaVeiculo +
+                "| Motivo: " + aMotivoMulta + 
+                "| Valor da multa: R$" + aValorMulta;
     }
 
 }

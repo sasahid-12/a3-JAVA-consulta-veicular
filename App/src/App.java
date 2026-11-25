@@ -58,7 +58,9 @@ public class App {
             lerOpcao.close();
         }while(opcao < 0 || opcao > 4);
     }
-
+    
+    /* CADASTROS */
+    
     public static void cadastrarVeiculo() {
         Scanner lerCadastroString = new Scanner(System.in);
         Scanner lerCadastroInt = new Scanner(System.in);
@@ -126,7 +128,15 @@ public class App {
         else
         {
             System.out.print("Capacidade carga: ");
-            //int ccMoto = lerCadastroInt.nextInt();
+            int capacidadeCarga = lerCadastroInt.nextInt();
+
+            System.out.print("Quantidade Eixos: ");
+            int qtdEixos = lerCadastroInt.nextInt();
+
+            System.out.print("Capacidade carga: ");
+            String tipoCarroceria = lerCadastroString.nextLine();
+
+            veiculos[qtdVeiculos] = new Caminhao(placa, chassi, ano, modelo, cor, marca, capacidadeCarga, qtdEixos, tipoCarroceria);
         }
 
         lerCadastroString.close();

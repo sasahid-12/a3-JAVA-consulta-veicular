@@ -3,12 +3,12 @@ package Model;
 public class Motocicleta extends Veiculo {
 
     private int aCilindrada;
-    private int aCategoriaMoto;
+    private String aCategoriaMoto;
 
     public Motocicleta(
             String pPlacaVeiculo, String pChassiVeiculo, int pAnoVeiculo,
             String pModeloVeiculo, String pCorVeiculo, String pMarcaVeiculo,
-            int pCilindrada, int pCategoriaMoto
+            int pCilindrada, String pCategoriaMoto
     ) {
         super(pPlacaVeiculo, pChassiVeiculo, pAnoVeiculo, pModeloVeiculo, pCorVeiculo, pMarcaVeiculo);
         this.aCilindrada = pCilindrada;
@@ -23,11 +23,11 @@ public class Motocicleta extends Veiculo {
         this.aCilindrada = pCilindrada;
     }
 
-    public int getaCategoriaMoto() {
+    public String getaCategoriaMoto() {
         return aCategoriaMoto;
     }
 
-    public void setaCategoriaMoto(int pCategoriaMoto) {
+    public void setaCategoriaMoto(String pCategoriaMoto) {
         this.aCategoriaMoto = pCategoriaMoto;
     }
 }

@@ -24,7 +24,8 @@ public class App {
             System.out.println("2 - Cadastrar motorista");
             System.out.println("3 - Cadastrar multa à veículo");
             System.out.println("4 - Consultar veiculos cadastrados");
-            System.out.println("5 - Consultar multas por veículo");
+            System.out.println("5 - Consultar motoristas cadastrados");
+            System.out.println("6 - Consultar multas à veículo");
             System.out.println("0 - Sair");
             System.out.println("----------------------------------");
             opcao = lerInt("Digite uma opção: ");
@@ -36,17 +37,25 @@ public class App {
                     cadastrarVeiculo();
                     break;
                 case 2:
-                    //cadastrarMotorista();
+                    System.out.println("-----CADASTRO DE MOTORISTA-----");
+                    cadastrarMotorista();
                     break;
                 case 3:
-                    //cadastrarMulta();
+                    System.out.println("-----CADASTRO DE MULTA-----");
+                    cadastrarMulta();
                     break;
                 case 4:
                     System.out.println("-----CONSULTA DE VEICULOS-----");
                     consultarVeiculos();
                     break;
+
                 case 5:
-                    //consultarMultasPorVeiculo();
+                    System.out.println("-----CONSULTA DE MOTORISTAS-----");
+                    consultarMotoristas();
+                    break;
+                case 6:
+                    System.out.println("-----CONSULTAR MULTA À VEICULO-----");
+                    consultarMultasPorVeiculo();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -60,11 +69,16 @@ public class App {
         sc.close();
     }
 
-    /* LEITURA */
+    // LEITURA
 
     public static String lerTexto(String mensagem) {
         System.out.print(mensagem);
-        return sc.nextLine().trim();
+        String envio = sc.nextLine().trim();
+        if(envio == ""){
+            System.out.println("Valor vazio!");
+        } 
+        return envio;
+        
     }
 
     public static int lerInt(String mensagem) {
@@ -87,7 +101,7 @@ public class App {
         }
     }
 
-    /* BUSCAS */
+    // BUSCAS 
 
     public static int buscarVeiculo(String placa) {
         for (int i = 0; i < qtdVeiculos; i++) {
@@ -107,7 +121,7 @@ public class App {
         return -1;
     }
 
-    /* CADASTROS */
+    // CADASTROS 
 
     public static void cadastrarVeiculo() {
         if (qtdVeiculos >= MAX) {
@@ -171,7 +185,31 @@ public class App {
 
     }
 
-    /* CONSULTAS */
+    public static void cadastrarMulta(){
+        if(qtdMultas >= 10){
+            System.out.println("Limite de multas atingido!");
+            return;
+        }
+
+        int iVeiculo = buscarVeiculo("Placa do veículo: ");
+        int iMotorista = buscarMotorista("CPF do motorista: ");
+
+        if (iVeiculo == -1 || iMotorista == -1) {
+            System.out.println("Veículo ou motorista não encontrado!");
+            return;
+        }
+
+        String motivoMulta = lerTexto("Motivo multa: ");
+        double valorMulta = lerDouble("Valor da multa: ");
+
+        multas[qtdMultas] = new Multa(veiculos[iVeiculo].getaPlacaVeiculo(), motivoMulta, valorMulta);
+        matrizMultas[qtdMultas][0] = iMotorista;
+        matrizMultas[qtdMultas][1] = iVeiculo;
+        qtdMultas++;
+        System.out.println("Multa cadastrada!");
+    }
+
+    // CONSULTAS 
 
     public static void consultarVeiculos() {
         if (qtdVeiculos == 0) {
@@ -192,6 +230,16 @@ public class App {
         for(int i = 0; i < qtdMotoristas; i++){
             System.out.println(motoristas[i]);
         }
+    }
+
+    public static void consultarMultasPorVeiculo() {
+        if(qtdVeiculos == 0){
+            System.out.println("Nenhum veículo cadastrado!");
+        }
+        //String placaConsultada = lerTexto("Placa do veículo para consulta: ");
+
+
+
     }
 
 }

@@ -109,7 +109,7 @@ public class App {
                 return i;
             }
         }
-        return -1;
+        return 1;
     }
 
     public static int buscarMotorista(String cpf) {
@@ -118,7 +118,8 @@ public class App {
                 return i;
             }
         }
-        return -1;
+        return -
+        1;
     }
 
     // CADASTROS 
@@ -191,8 +192,8 @@ public class App {
             return;
         }
 
-        int iVeiculo = buscarVeiculo("Placa do veículo: ");
-        int iMotorista = buscarMotorista("CPF do motorista: ");
+        int iVeiculo = buscarVeiculo(lerTexto("Placa do veículo: "));
+        int iMotorista = buscarMotorista(lerTexto("CPF do motorista: "));
 
         if (iVeiculo == -1 || iMotorista == -1) {
             System.out.println("Veículo ou motorista não encontrado!");
@@ -232,14 +233,34 @@ public class App {
         }
     }
 
-    public static void consultarMultasPorVeiculo() {
-        if(qtdVeiculos == 0){
-            System.out.println("Nenhum veículo cadastrado!");
-        }
-        //String placaConsultada = lerTexto("Placa do veículo para consulta: ");
-
-
-
+public static void consultarMultasPorVeiculo() {
+    if (qtdVeiculos == 0) {
+        System.out.println("Nenhum veículo cadastrado!");
+        return;
     }
+
+    String placa = lerTexto("Placa do veículo para consulta: ");
+    int iVeiculo = buscarVeiculo(placa);
+
+    if (iVeiculo == -1) {
+        System.out.println("Veículo não encontrado!");
+        return;
+    }
+
+    boolean encontrou = false;
+
+    for (int i = 0; i < qtdMultas; i++) {
+        if (matrizMultas[i][1] == iVeiculo) {
+            System.out.println(multas[i]);
+            System.out.println("Motorista: " + motoristas[matrizMultas[i][0]]);
+            System.out.println("----------------------------------");
+            encontrou = true;
+        }
+    }
+
+    if (!encontrou) {
+        System.out.println("Nenhuma multa cadastrada para este veículo.");
+    }
+}
 
 }

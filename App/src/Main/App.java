@@ -27,6 +27,8 @@ public class App {
             System.out.println("4 - Consultar veiculos cadastrados");
             System.out.println("5 - Consultar motoristas cadastrados");
             System.out.println("6 - Consultar multas à veículo");
+            System.out.println("7 - Adicionar 10 Veiculos");
+            System.out.println("8 - Adicionar 10 Veiculos");
             System.out.println("0 - Sair");
             System.out.println("----------------------------------");
             opcao = lerInt("Digite uma opção: ");
@@ -57,6 +59,14 @@ public class App {
                 case 6:
                     System.out.println("-----CONSULTAR MULTA À VEICULO-----");
                     consultarMultasPorVeiculo();
+                    break;
+                case 7:
+                    System.out.println("ADICIONANDO VEICULOS...");
+                    cadastrar10Veiculos();
+                    break;
+                case 8:
+                    System.out.println("ADICIONANDO MOTORISTAS...");
+                    cadastrar10Veiculos();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -169,6 +179,8 @@ public class App {
 
         qtdVeiculos++;
         System.out.println("Veiculo cadastrado!");
+
+        limparTela();
     }
 
     public static void cadastrarMotorista(){
@@ -186,6 +198,8 @@ public class App {
         motoristas[qtdMotoristas] = new Motorista(nomeMotorista, cpfMotorista, cnhMotorista, categoriaCNH, emailMotorista);
         qtdMotoristas++;
         System.out.println("Motorista cadastrado!");
+
+        limparTela();
 
     }
 
@@ -211,6 +225,8 @@ public class App {
         matrizMultas[qtdMultas][1] = iVeiculo;
         qtdMultas++;
         System.out.println("Multa cadastrada!");
+
+        limparTela();
     }
 
     // CONSULTAS 
@@ -223,6 +239,8 @@ public class App {
         for (int i = 0; i < qtdVeiculos; i++) {
             System.out.println(veiculos[i]);
         }
+
+        limparTela();
     }
 
     public static void consultarMotoristas() {
@@ -234,36 +252,86 @@ public class App {
         for(int i = 0; i < qtdMotoristas; i++){
             System.out.println(motoristas[i]);
         }
+
+        limparTela();
     }
 
-public static void consultarMultasPorVeiculo() {
-    if (qtdVeiculos == 0) {
-        System.out.println("Nenhum veículo cadastrado!");
-        return;
+    public static void consultarMultasPorVeiculo() {
+        if (qtdVeiculos == 0) {
+            System.out.println("Nenhum veículo cadastrado!");
+            return;
+        }
+
+        String placa = lerTexto("Placa do veículo para consulta: ");
+        int iVeiculo = buscarVeiculo(placa);
+
+        if (iVeiculo == -1) {
+            System.out.println("Veículo não encontrado!");
+            return;
+        }
+
+        boolean encontrou = false;
+
+        for (int i = 0; i < qtdMultas; i++) {
+            if (matrizMultas[i][1] == iVeiculo) {
+                System.out.println(multas[i]);
+                System.out.println("Motorista: " + motoristas[matrizMultas[i][0]]);
+                System.out.println("----------------------------------");
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou) {
+            System.out.println("Nenhuma multa cadastrada para este veículo.");
+        }
+
+        limparTela();
     }
 
-    String placa = lerTexto("Placa do veículo para consulta: ");
-    int iVeiculo = buscarVeiculo(placa);
+    public static void cadastrar10Veiculos(){
+        
 
-    if (iVeiculo == -1) {
-        System.out.println("Veículo não encontrado!");
-        return;
+        for(int i = 0; i < MAX; i++){
+            if(qtdVeiculos >= MAX){break;}
+
+            String placa = String.format("TST%04d", i + 1);
+            String chassi = "CHASSI" + (i + 1);
+            int ano = 2015 + i;
+            String modelo = "Modelo " + (i + 1);
+
+            veiculos[i] = new Automovel(placa, chassi, ano, modelo,  "Preto", "Ford", "Sedan", 4, 5);
+        
+            qtdVeiculos++;
+        }
+
+        limparTela();
     }
 
-    boolean encontrou = false;
+    public static void cadastrar10Motoristas(){
+        
 
-    for (int i = 0; i < qtdMultas; i++) {
-        if (matrizMultas[i][1] == iVeiculo) {
-            System.out.println(multas[i]);
-            System.out.println("Motorista: " + motoristas[matrizMultas[i][0]]);
-            System.out.println("----------------------------------");
-            encontrou = true;
+        for(int i = 0; i < MAX; i++){
+            if(qtdMotoristas >= MAX){break;}
+            
+            String[] categorias = {"A", "B", "C", "D", "E"};
+            String cpf = String.format("%011d", i + 1);
+            String nome = "Motorista " + (i + 1);
+            String cnh = String.format("%011d", 50000000000L + i);
+            String categoria = categorias[i % categorias.length];
+            String email = "motorista" + (i + 1) + "@empresa.com";
+
+            motoristas[qtdMotoristas] = new Motorista(nome, cpf, cnh, categoria, email);
+            qtdMotoristas++;
+        
+        }
+
+        limparTela();
+    }
+
+    public static void limparTela() {
+        for (int i = 0; i < 3; i++) {
+            System.out.println();
         }
     }
-
-    if (!encontrou) {
-        System.out.println("Nenhuma multa cadastrada para este veículo.");
-    }
-}
 
 }

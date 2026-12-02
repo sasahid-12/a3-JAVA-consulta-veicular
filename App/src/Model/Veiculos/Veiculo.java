@@ -1,4 +1,4 @@
-package Model;
+package Model.Veiculos;	
 
 public class Veiculo {
 

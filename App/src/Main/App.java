@@ -1,4 +1,5 @@
 import Model.*;
+import Model.Veiculos.*;
 import java.util.Scanner;
 
 public class App {

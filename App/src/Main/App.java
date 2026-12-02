@@ -28,7 +28,7 @@ public class App {
             System.out.println("5 - Consultar motoristas cadastrados");
             System.out.println("6 - Consultar multas à veículo");
             System.out.println("7 - Adicionar 10 Veiculos");
-            System.out.println("8 - Adicionar 10 Veiculos");
+            System.out.println("8 - Adicionar 10 Motoristas");
             System.out.println("0 - Sair");
             System.out.println("----------------------------------");
             opcao = lerInt("Digite uma opção: ");

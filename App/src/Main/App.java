@@ -73,12 +73,14 @@ public class App {
     // LEITURA
 
     public static String lerTexto(String mensagem) {
-        System.out.print(mensagem);
-        String envio = sc.nextLine().trim();
-        if(envio == ""){
-            System.out.println("Valor vazio!");
-        } 
-        return envio;
+        while (true) {
+            System.out.print(mensagem);
+            String texto = sc.nextLine().trim();
+            if(!texto.isEmpty()) {
+                return texto;
+            }
+            System.out.println("Campo obrigatorio, digite novamente!");
+        }
         
     }
 

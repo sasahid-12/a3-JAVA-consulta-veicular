@@ -66,7 +66,7 @@ public class App {
                     break;
                 case 8:
                     System.out.println("ADICIONANDO MOTORISTAS...");
-                    cadastrar10Veiculos();
+                    cadastrar10Motoristas();
                     break;
                 case 0:
                     System.out.println("Saindo...");

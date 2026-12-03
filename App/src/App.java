@@ -122,7 +122,7 @@ public class App {
                 return i;
             }
         }
-        return 1;
+        return -1;
     }
 
     public static int buscarMotorista(String cpf) {
@@ -131,8 +131,7 @@ public class App {
                 return i;
             }
         }
-        return -
-        1;
+        return -1;
     }
 
     // CADASTROS 
@@ -299,7 +298,7 @@ public class App {
             int ano = 2015 + i;
             String modelo = "Modelo " + (i + 1);
 
-            veiculos[i] = new Automovel(placa, chassi, ano, modelo,  "Preto", "Ford", "Sedan", 4, 5);
+            veiculos[qtdVeiculos] = new Automovel(placa, chassi, ano, modelo,  "Preto", "Ford", "Sedan", 4, 5);
         
             qtdVeiculos++;
         }
